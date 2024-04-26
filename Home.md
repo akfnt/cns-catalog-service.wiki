@@ -234,6 +234,25 @@ kubectl get ingress
 
 ```
 
+### 케이네이티브
+```
+minikube start --profile knative
+.\install_knative.sh
+# knative CLI로 애플리케이션 배포
+kn service create quote-service --image ghcr.io/akfnt/cns-quote-service --port 9101
+# 케이네이티브 매니페스트로 애플리케이션 배포
+kubectl apply -f .\knative\kservice.yml
+
+kubectl get ksvc
+
+minikube tunnel --profile knative
+kn service delete quote-service
+
+minikube stop --profile knative
+minikube delete --profile knative
+```
+
+
 ## 그래들 커맨드 예시
 ### 클라우드 네이티브 빌드팩 사용하여 이미지 만들고 깃허브 저장소에 해당 이미지 푸시하기
 ```
